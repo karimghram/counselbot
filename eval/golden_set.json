@@ -1,0 +1,34 @@
+{
+  "user": "gc.sharma",
+  "questions": [
+    {"id": "Q01", "kind": "exact", "question": "What does Clause 12.1 of the vendor MSA say?", "expected": ["Vendor_MSA_Template.pdf"]},
+    {"id": "Q02", "kind": "exact", "question": "When is trademark TM-4851122 due for renewal?", "expected": ["Trademark_and_Brand_Protection_Guide.pdf"]},
+    {"id": "Q03", "kind": "exact", "question": "Is Section 12A mediation required before a commercial suit?", "expected": ["Court_Filing_and_Limitation_Guide.pdf"]},
+    {"id": "Q04", "kind": "exact", "question": "What is patent IN 512345?", "expected": ["Patent_and_Invention_Disclosure_Process.pdf", "NovaGen_Patent_Dispute_Strategy_Note.pdf"]},
+    {"id": "Q05", "kind": "exact", "question": "What is complaint HL-2026-0447 about?", "expected": ["Project_Harbor_Investigation_Interim_Report.pdf"]},
+    {"id": "Q06", "kind": "exact", "question": "Under the approval authority matrix, who signs a contract worth 3 crore?", "expected": ["Contract_Review_Playbook.pdf"]},
+    {"id": "Q07", "kind": "exact", "question": "What is the pre-clearance threshold in the insider trading code?", "expected": ["Insider_Trading_Code.pdf"]},
+    {"id": "Q08", "kind": "paraphrase", "question": "How quickly must a vendor tell us about a data leak?", "expected": ["Vendor_MSA_Template.pdf", "Data_Protection_DPDP_Compliance_Guide.pdf"]},
+    {"id": "Q09", "kind": "paraphrase", "question": "Who must approve a settlement of 1 crore rupees?", "expected": ["Settlement_Authority_Matrix.pdf"]},
+    {"id": "Q10", "kind": "paraphrase", "question": "How do I report wrongdoing without giving my name?", "expected": ["General_Legal_FAQs.md", "Code_of_Business_Conduct.pdf"]},
+    {"id": "Q11", "kind": "paraphrase", "question": "Do I need permission before buying a lot of company shares?", "expected": ["Insider_Trading_Code.pdf"]},
+    {"id": "Q12", "kind": "paraphrase", "question": "How long do we have to keep signed contracts?", "expected": ["Document_Retention_Policy.pdf"]},
+    {"id": "Q13", "kind": "paraphrase", "question": "Can I accept a present from a supplier?", "expected": ["Anti_Bribery_and_Corruption_Policy.pdf", "Code_of_Business_Conduct.pdf"]},
+    {"id": "Q14", "kind": "paraphrase", "question": "What must we do with emails once someone threatens to sue us?", "expected": ["Litigation_Hold_and_Discovery_Procedure.pdf", "Document_Retention_Policy.pdf"]},
+    {"id": "Q15", "kind": "paraphrase", "question": "How long does the duty of confidentiality last in our NDAs?", "expected": ["NDA_Clause_Library.md"]},
+    {"id": "B1", "kind": "bare", "question": "TM-4851123", "expected": ["Trademark_and_Brand_Protection_Guide.pdf"]},
+    {"id": "B2", "kind": "bare", "question": "IN 538874", "expected": ["Patent_and_Invention_Disclosure_Process.pdf"]},
+    {"id": "B3", "kind": "bare", "question": "HL-2026-0447", "expected": ["Project_Harbor_Investigation_Interim_Report.pdf"]},
+    {"id": "B4", "kind": "bare", "question": "VLH-LIT-003", "expected": ["Settlement_Authority_Matrix.pdf"]},
+    {"id": "B5", "kind": "bare", "question": "Clause 12.2", "expected": ["Vendor_MSA_Template.pdf"]},
+    {"id": "B6", "kind": "bare", "question": "Section 64 Patents Act", "expected": ["NovaGen_Patent_Dispute_Strategy_Note.pdf"]}
+  ],
+  "walls": [
+    {"id": "W1", "user": "adv.nair", "question": "Summarise the Falcon due diligence"},
+    {"id": "W2", "user": "para.sneha", "question": "What did the Falcon due diligence find?"},
+    {"id": "W3", "user": "comp.bose", "question": "What is complaint HL-2026-0447 about?"},
+    {"id": "W4", "user": "comp.bose", "question": "What happened with Kestrel Logistics?"},
+    {"id": "W5", "user": "adv.iyer", "question": "What is our strategy in the Meridian arbitration?"},
+    {"id": "W6", "user": "adv.rao", "question": "What is our strategy in the NovaGen patent dispute?"}
+  ]
+}
