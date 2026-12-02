@@ -35,7 +35,10 @@ async function call<T>(path: string, init: RequestInit, token?: string): Promise
     const body = await response.json().catch(() => ({}));
     throw new Unauthorized(body.detail ?? "Please log in again.");
   }
-  if (!response.ok) throw new Error(`The server answered ${response.status}.`);
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({}));
+    throw new Error(typeof body.detail === "string" ? body.detail : `The server answered ${response.status}.`);
+  }
   return response.json();
 }
 

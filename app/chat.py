@@ -65,9 +65,10 @@ def _registers_restricted(user: User, targets: list[str]) -> str:
     allowed = ROLE_REGISTERS.get(user.role, ())
     blocked = [REGISTER_NAMES[r] for r in targets if r not in allowed]
     message = f"As a {_role_label(user.role)}, you don't have access to {_join(blocked)}."
+    documents = f"the {_join(ROLE_COLLECTIONS[user.role])} documents"
     if allowed:
-        return message + f" I can only query {_join([REGISTER_NAMES[r] for r in allowed])}."
-    return message + f" I can only answer questions from the {_join(ROLE_COLLECTIONS[user.role])} documents."
+        return message + f" I can only query {_join([REGISTER_NAMES[r] for r in allowed])} and answer from {documents}."
+    return message + f" I can only answer questions from {documents}."
 
 
 def _response(user: User, answer: str, retrieval_type: str, access_status: str, sources=()) -> ChatResponse:

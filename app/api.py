@@ -7,8 +7,10 @@ Docs:    http://localhost:8000/docs
 import logging
 import os
 
-from fastapi import Depends, FastAPI, HTTPException, status
+import groq
+from fastapi import Depends, FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -18,6 +20,7 @@ from app.config import ROLE_COLLECTIONS
 from app.users import User, authenticate
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title="CounselBot")
 app.add_middleware(
@@ -27,6 +30,17 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
 )
 bearer = HTTPBearer(auto_error=False)
+
+
+@app.exception_handler(groq.APIError)
+def on_llm_unavailable(request: Request, error: groq.APIError) -> JSONResponse:
+    # An unhandled error becomes a 500 outside the CORS middleware, so the
+    # browser sees only "Failed to fetch". This handler keeps the CORS headers.
+    logger.error("Groq call failed: %s", error)
+    return JSONResponse(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        content={"detail": "The language model service is unavailable. Try again later."},
+    )
 
 
 class LoginRequest(BaseModel):

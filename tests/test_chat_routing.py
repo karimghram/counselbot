@@ -101,7 +101,7 @@ def test_sql_rag_gets_the_matters_and_registers_of_the_role(
     ("username", "registers", "expected"),
     [
         ("adv.rao", ["cases"], "As a corporate counsel, you don't have access to the litigation case register. "
-                               "I can only query the contract register."),
+                               "I can only query the contract register and answer from the general, contracts and ip documents."),
         ("comp.bose", ["contracts"], "As a compliance officer, you don't have access to the contract register. "
                                      "I can only answer questions from the general and compliance documents."),
         ("para.sneha", ["contracts"], "As a paralegal, you don't have access to the contract register. "

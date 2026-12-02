@@ -1,5 +1,7 @@
 """The HTTP layer: login, the token, and what /chat accepts."""
 
+import groq
+import httpx
 import jwt
 import pytest
 from fastapi.testclient import TestClient
@@ -109,3 +111,17 @@ def test_collections_and_health() -> None:
     assert client.get("/collections/compliance_officer").json() == ["general", "compliance"]
     assert client.get("/collections/admin").status_code == 404
     assert client.get("/health").json() == {"status": "ok"}
+
+
+def test_a_failed_llm_call_is_a_readable_503(monkeypatch: pytest.MonkeyPatch) -> None:
+    def failing_answer(question, user):
+        raise groq.APIConnectionError(request=httpx.Request("POST", "https://api.groq.com"))
+
+    monkeypatch.setattr(api, "answer_question", failing_answer)
+    headers = {**_auth(_token()), "Origin": "http://localhost:3000"}
+
+    response = client.post("/chat", json={"question": "hi"}, headers=headers)
+
+    assert response.status_code == 503
+    assert response.json()["detail"] == "The language model service is unavailable. Try again later."
+    assert response.headers["access-control-allow-origin"] == "http://localhost:3000"
